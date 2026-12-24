@@ -1,0 +1,8 @@
+{
+  "minecraft:stone": "minecraft:stone",
+  "minecraft:oak_log": "minecraft:oak_log",
+  "minecraft:diamond": "minecraft:diamond",
+  "tacz:gun": "minecraft:iron_sword",
+  "ae2:item_cell": "minecraft:paper",
+  "farmersdelight:food": "minecraft:apple"
+}

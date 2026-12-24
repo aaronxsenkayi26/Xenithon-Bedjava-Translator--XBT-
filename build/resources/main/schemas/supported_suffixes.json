@@ -1,0 +1,9 @@
+{
+  "suffixes": [
+    ".mrpack", ".jar", ".json", ".dat", ".zip", ".txt", ".nbt", ".dll",
+    ".class", ".lock", ".png", ".input", ".bak", ".json5", ".log", ".h",
+    ".glsl", ".fsh", ".java", ".cpp", ".molang", ".material", ".ts", ".vsh",
+    ".mcfunction", ".hpp", ".asm", ".s", ".c", ".kt", ".scala", ".groovy",
+    ".clj", ".rs", ".toml", ".disabled", ".rpo"
+  ]
+}

@@ -1,0 +1,7 @@
+Manifest-Version: 1.0
+Implementation-Title: Xenithon Bedjava Translator
+Implementation-Version: 1.21.1
+Specification-Version: 1.21.1
+XBT-Minecraft-Version: 1.21.1
+XBT-Loader: NeoForge
+

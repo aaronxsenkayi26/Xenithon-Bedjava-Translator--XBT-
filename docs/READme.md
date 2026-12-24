@@ -20,6 +20,10 @@ The **Xenithon Bedjava Translator** is a tool used to make Java servers compatib
 
 > Extras: Can understand & parse: `.mrpack`, `.jar`, `.json`, `.dat`, `.zip`, `.txt`, `.nbt`, `.dll`, `.class`, `.lock`, `.png`, `.input`,`.json5`, `.log`, `.h`, `.glsl`, `.fsh`, `.java`, `.cpp`, `.molang`, `.material`, `.ts`, `.vsh`, `.mcfunction`, `.hpp`, `.asm`, `.s`, `.c`, `.kt`, `.scala`, `.groovy`, `.clj`, `.rs`, & `.toml`.
 
+## Known False Positives Notice
+
+- The developers of this code have indicated that there was "130 java errors" that were false positives. These should be disregarded and should not affect the usage or initiation of this project itself.
+
 ## File Comments & Purposes
 
 ### 1. Root & Config (com.xenithon.xbt & config/)

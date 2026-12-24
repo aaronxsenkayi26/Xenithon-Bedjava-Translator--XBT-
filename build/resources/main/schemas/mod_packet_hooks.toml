@@ -1,0 +1,13 @@
+[packets]
+create = "create"
+tacz = "tacz"
+farmers_delight = "farmersdelight"
+ae2 = "ae2"
+xaeros = "xaeros"
+security_craft = "securitycraft"
+jei = "jei"
+essential = "essential"
+
+[translation]
+allow_unknown = true
+log_unknown = true

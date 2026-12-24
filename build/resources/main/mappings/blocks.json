@@ -1,0 +1,10 @@
+{
+  "minecraft:stone": 1,
+  "minecraft:dirt": 3,
+  "minecraft:grass_block": 31,
+  "minecraft:oak_log": 17,
+  "minecraft:oak_leaves": 18,
+  "minecraft:water": 9,
+  "minecraft:bedrock": 7,
+  "minecraft:air": 0
+}
