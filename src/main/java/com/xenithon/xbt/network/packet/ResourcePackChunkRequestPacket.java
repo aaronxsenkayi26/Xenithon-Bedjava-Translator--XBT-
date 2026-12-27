@@ -4,7 +4,6 @@ import com.xenithon.xbt.network.PacketCodec;
 
 import java.nio.ByteBuffer;
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 
 public final class ResourcePackChunkRequestPacket {
     private final String uuidVersion;

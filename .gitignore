@@ -6,13 +6,15 @@ build/
 *.class
 *.jar
 !gradle/wrapper/gradle-wrapper.jar
-!xbtconnectorv2.0.1-neoforge-1.21.1.jar
+!xbtconnectorv3.0.1-neoforge-1.21.1.jar
 hs_err_pid*
 replay_pid*
 
 # IDE metadata
 .idea/
 .vscode/
+.eclipse/
+bin/
 *.iml
 .settings/
 .project
@@ -36,4 +38,5 @@ resourcepacks/
 Thumbs.db
 
 # Hidden source attachments
-errors/
+Error1.PNG
+Screenshot 2026-12-26 163729.png

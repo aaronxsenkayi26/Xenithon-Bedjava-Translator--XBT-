@@ -1,9 +1,30 @@
 plugins {
     id 'java'
+    id 'net.neoforged.moddev' version '2.0.152'
 }
 
 group = 'com.xenithon'
-version = '1.21.1'
+version = '3.0.1'
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'OpenCollabSnapshots'
+        url = 'https://repo.opencollab.dev/maven-snapshots/'
+    }
+    maven {
+        name = 'OpenCollabReleases'
+        url = 'https://repo.opencollab.dev/maven-releases/'
+    }
+}
+
+configurations.configureEach {
+    resolutionStrategy.eachDependency { details ->
+        if (details.requested.group == 'io.netty') {
+            details.useVersion('4.1.97.Final')
+        }
+    }
+}
 
 java {
     toolchain {
@@ -11,38 +32,36 @@ java {
     }
 }
 
-tasks.register('generateNeoForgeStub') {
-    def stub = layout.buildDirectory.file('generated-stubs/net/neoforged/fml/common/Mod.java')
-    outputs.file(stub)
-    doLast {
-        def out = stub.get().asFile
-        out.parentFile.mkdirs()
-        out.text = '''package net.neoforged.fml.common;
-import java.lang.annotation.*;
-@Retention(RetentionPolicy.RUNTIME)
-@Target(ElementType.TYPE)
-public @interface Mod {
-    String value();
-}
-'''
+neoForge {
+    version = '21.1.269'
+
+    runs {
+        server {
+            server()
+        }
+    }
+
+    mods {
+        xbt {
+            sourceSet sourceSets.main
+        }
     }
 }
 
-sourceSets {
-    main {
-        java.srcDir(layout.buildDirectory.dir('generated-stubs'))
+dependencies {
+    runtimeOnly('org.cloudburstmc.protocol:bedrock-connection:3.0.0.Beta15-SNAPSHOT')
+    serverAdditionalRuntimeClasspath('org.cloudburstmc.protocol:bedrock-connection:3.0.0.Beta15-SNAPSHOT')
+    jarJar(implementation('org.cloudburstmc.protocol:bedrock-connection:3.0.0.Beta15-SNAPSHOT')) {
+        version {
+            strictly '[3.0.0.Beta15-SNAPSHOT]'
+        }
     }
-}
-
-tasks.named('compileJava') {
-    dependsOn(tasks.named('generateNeoForgeStub'))
 }
 
 tasks.named('jar', Jar) {
-    archiveBaseName = 'xbtconnectorv2.0.1-neoforge-1.21.1'
+    archiveBaseName = 'xbtconnectorv3.0.1-neoforge-1.21.1'
     archiveVersion = ''
     archiveClassifier = ''
-    exclude 'net/neoforged/fml/common/Mod.class'
     manifest {
         attributes(
             'Implementation-Title': 'Xenithon Bedjava Translator',
