@@ -1,0 +1,55 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.xenithon'
+version = '1.21.1'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+tasks.register('generateNeoForgeStub') {
+    def stub = layout.buildDirectory.file('generated-stubs/net/neoforged/fml/common/Mod.java')
+    outputs.file(stub)
+    doLast {
+        def out = stub.get().asFile
+        out.parentFile.mkdirs()
+        out.text = '''package net.neoforged.fml.common;
+import java.lang.annotation.*;
+@Retention(RetentionPolicy.RUNTIME)
+@Target(ElementType.TYPE)
+public @interface Mod {
+    String value();
+}
+'''
+    }
+}
+
+sourceSets {
+    main {
+        java.srcDir(layout.buildDirectory.dir('generated-stubs'))
+    }
+}
+
+tasks.named('compileJava') {
+    dependsOn(tasks.named('generateNeoForgeStub'))
+}
+
+tasks.named('jar', Jar) {
+    archiveBaseName = 'xbtconnectorv1'
+    archiveVersion = '1.21.1-neoforge'
+    archiveClassifier = ''
+    exclude 'net/neoforged/fml/common/Mod.class'
+    manifest {
+        attributes(
+            'Implementation-Title': 'Xenithon Bedjava Translator',
+            'Implementation-Version': version,
+            'Specification-Version': '1.21.1',
+            'XBT-Minecraft-Version': '1.21.1',
+            'XBT-Loader': 'NeoForge'
+        )
+    }
+}
