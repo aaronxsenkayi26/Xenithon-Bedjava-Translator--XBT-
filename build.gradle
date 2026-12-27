@@ -39,8 +39,8 @@ tasks.named('compileJava') {
 }
 
 tasks.named('jar', Jar) {
-    archiveBaseName = 'xbtconnectorv1'
-    archiveVersion = '1.21.1-neoforge'
+    archiveBaseName = 'xbtconnectorv2.0.1-neoforge-1.21.1'
+    archiveVersion = ''
     archiveClassifier = ''
     exclude 'net/neoforged/fml/common/Mod.class'
     manifest {

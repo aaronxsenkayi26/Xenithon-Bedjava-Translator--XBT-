@@ -6,7 +6,7 @@ build/
 *.class
 *.jar
 !gradle/wrapper/gradle-wrapper.jar
-!xbtconnectorv1-1.21.1-neoforge.jar
+!xbtconnectorv2.0.1-neoforge-1.21.1.jar
 hs_err_pid*
 replay_pid*
 
